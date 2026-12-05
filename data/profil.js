@@ -51,6 +51,7 @@ export const profil = {
 // ─── Projets ──────────────────────────────────────────────────
 // Pour ajouter un projet : copie un bloc { … } et change les valeurs.
 // Les images vont dans public/images/. « outils » doit utiliser les noms de lib/logos.js.
+// « demo » : adresse de la démo en ligne ; « compteDemo » : identifiants affichés en dessous.
 export const projets = [
   {
     id: "escale",
@@ -160,7 +161,9 @@ export const projets = [
       },
     ],
     depot: "https://github.com/Ambinintsoa-Didier/certificats-travail",
-    demo: "",
+    demo: "https://sceau-d837.onrender.com",
+    // Compte affiché sous le lien de démo, pour que le visiteur puisse se connecter.
+    compteDemo: { email: "rh@demo.mg", motDePasse: "demo1234" },
   },
 ];
 

@@ -110,6 +110,19 @@ export default function Projet({ projet, numero, langue, textes }) {
             <LienExterne href={projet.depot}>{textes.lireCode}</LienExterne>
           </p>
         )}
+
+        {projet.demo && projet.compteDemo && (
+          <div className="mt-4 rounded-xl border border-ecume bg-white px-4 py-3 text-[0.88rem] leading-relaxed">
+            <p>
+              <span className="font-bold">{t(textes.compteDemo, langue)}</span>{" "}
+              <code className="rounded bg-brume px-1.5 py-0.5">{projet.compteDemo.email}</code>
+              {" · "}
+              {textes.motDePasse}{" "}
+              <code className="rounded bg-brume px-1.5 py-0.5">{projet.compteDemo.motDePasse}</code>
+            </p>
+            <p className="mt-1 text-ardoise">{t(textes.reveil, langue)}</p>
+          </div>
+        )}
       </div>
 
       {/* Captures : la principale, et la seconde qui la chevauche sur grand écran */}

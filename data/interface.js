@@ -19,6 +19,9 @@ export const interfaceTextes = {
     resultat: "Résultat",
     lireCode: "Lire le code",
     voirDemo: "Voir la démo",
+    compteDemo: "Compte de démo :",
+    motDePasse: "mot de passe",
+    reveil: "Hébergement gratuit : la première ouverture peut prendre environ une minute.",
 
     competences: "Compétences",
     competencesIntro: "Les technologies que j'utilise au quotidien, dans mes stages comme dans mes projets.",
@@ -55,6 +58,9 @@ export const interfaceTextes = {
     resultat: "Outcome",
     lireCode: "Read the code",
     voirDemo: "Live demo",
+    compteDemo: "Demo account:",
+    motDePasse: "password",
+    reveil: "Free hosting: the first visit may take about a minute to load.",
 
     competences: "Skills",
     competencesIntro: "The technologies I use every day, in my internships and my own projects.",
