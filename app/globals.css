@@ -1,0 +1,140 @@
+@import "tailwindcss";
+
+/*
+  Palette « Toamasina »
+  lagon     : bleu-vert profond de l'océan Indien (texte, sections sombres)
+  brume     : fond clair, froid (pas de crème)
+  ecume     : lignes et séparateurs
+  ardoise   : texte secondaire
+  litchi    : accent unique, rare (Toamasina est le port du litchi)
+  ravinala  : vert du palmier emblème de Madagascar (statut « disponible »)
+*/
+@theme {
+  --color-lagon: #0f2e35;
+  --color-lagon-2: #1d4a53;
+  --color-brume: #f3f6f4;
+  --color-ecume: #cbd8d5;
+  --color-ardoise: #52666a;
+  --color-litchi: #c3304a;
+  --color-litchi-clair: #f2899a;
+  --color-ravinala: #2f6b4f;
+
+  --font-display: var(--font-bricolage), ui-sans-serif, system-ui, sans-serif;
+  --font-sans: var(--font-atkinson), ui-sans-serif, system-ui, sans-serif;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 7.5rem; /* l'en-tête reste visible en haut (plus haut sur mobile) */
+}
+@media (min-width: 64rem) {
+  html {
+    scroll-padding-top: 6rem;
+  }
+}
+
+body {
+  background: var(--color-brume);
+  color: var(--color-lagon);
+  font-family: var(--font-sans);
+  font-feature-settings: "kern", "liga";
+  text-rendering: optimizeLegibility;
+}
+
+::selection {
+  background: var(--color-litchi);
+  color: var(--color-brume);
+}
+
+:focus-visible {
+  outline: 3px solid var(--color-litchi);
+  outline-offset: 3px;
+  border-radius: 2px;
+}
+
+/* Titres : Bricolage Grotesque, chasse et taille optique réglées */
+.titre {
+  font-family: var(--font-display);
+  font-variation-settings: "opsz" 96, "wdth" 100;
+  letter-spacing: -0.02em;
+  line-height: 1.02;
+}
+.titre-etroit {
+  font-variation-settings: "opsz" 96, "wdth" 75;
+}
+
+/* Chiffres en Bricolage : les zéros barrés d'Atkinson font trop « code » pour des dates */
+.chiffres {
+  font-family: var(--font-display);
+  font-variant-numeric: tabular-nums lining-nums;
+}
+
+/* Liens dans le texte : soulignement fin qui s'épaissit */
+.lien {
+  text-decoration-line: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.22em;
+  transition: text-decoration-thickness 150ms;
+}
+.lien:hover {
+  text-decoration-thickness: 3px;
+  text-decoration-color: var(--color-litchi);
+}
+
+/* ── Animations : légères, uniquement opacity et transform ── */
+
+/* Ouverture : le haut de page apparaît en douceur au chargement */
+.apparaitre {
+  animation: monter 0.7s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+}
+
+/* Au défilement : les blocs montent quand ils entrent à l'écran.
+   Sans JavaScript (animation liée au défilement, gérée par le navigateur).
+   Les navigateurs qui ne savent pas le faire affichent simplement le contenu. */
+@supports (animation-timeline: view()) {
+  .reveler {
+    animation: monter linear both;
+    animation-timeline: view();
+    animation-range: entry 0% entry 40%;
+  }
+}
+
+@keyframes monter {
+  from {
+    opacity: 0;
+    transform: translateY(24px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* Point vert « disponible » qui respire */
+.pulsation {
+  animation: pulsation 2.4s ease-out infinite;
+}
+@keyframes pulsation {
+  0% {
+    transform: scale(1);
+    opacity: 0.6;
+  }
+  80%,
+  100% {
+    transform: scale(2.6);
+    opacity: 0;
+  }
+}
+
+/* Mouvement coupé si l'utilisateur l'a demandé à son système */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}
